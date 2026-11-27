@@ -1,45 +1,72 @@
+'''
+came up with the numbering step on my own while working on this, Unfortunately for me, it’s a known method :(
+Ill cite it in the main report
+'''
+
 import sys
 
-filename = sys.argv[1]
+
+def greedy(S, X, p):
+    for C in X:
+        while p < len(S) and S[p] != C:
+            p += 1
+        if p == len(S):
+            return None
+        p += 1
+    return p
 
 
-def LISDC(Q): 
-    # START: Write your code 
+def tres(S, X):
+    p = 0
+    for i in range(3):
+        p = greedy(S, X, p)
+        if p is None:
+            return False
+    return True
 
-    max_list = [(0, None)]
 
-    for i in Q:
-        for j in range(len(max_list) - 1, -1, -1):
-            if 2 * i > max_list[j][0]:
-                maxim = max(i, max_list[j][0])
-                next = j + 1
+def baseline(S):
+    M = {}
+    T = []
 
-                if next == len(max_list) or maxim < max_list[next][0]:
-                    node = (i, max_list[j][1])
+    # give each new letter the next number
+    for C in S:
+        if C not in M:
+            M[C] = len(M) + 1
+        T.append(M[C])
 
-                    if next == len(max_list):
-                        max_list.append((maxim, node))
-                    else:
-                        max_list[next] = (maxim, node)
+    n = len(T)
+    X = []
+    B = []
 
-    nums = []
-    node = max_list[-1][1]
+    def dfs(p):
+        nonlocal B
 
-    while node is not None:
-        nums.append(node[0])
-        node = node[1]
+        if tres(T, X) and len(X) > len(B):
+            B = X[:]
 
-    nums.reverse()
-    print(*nums)
+        if len(X) == n // 3:
+            return
 
-    # END: Write your code
+        # only use the first occurrence
+        encountered = set()
+        for i in range(p, n):
+            C = T[i]
+            if C not in encountered:
+                encountered.add(C)
+                X.append(C)
+                dfs(i + 1)
+                X.pop()
 
-def processInput():
-    
-    with open(filename, "r") as f:
-        for line in f:
-            arr = [int(x) for x in line.split()]
-            LISDC(arr)
-            print("Printing one output for input line: ", line)
+    dfs(0)
 
-processInput()
+    # change the numbers back to letters then cube (^3)
+    R = {M[C]: C for C in M}
+    X = ''.join(R[C] for C in B)
+    Y = X + X
+    C = Y + X
+    return C
+
+
+if __name__ == '__main__':
+    print(baseline(sys.argv[1]))
