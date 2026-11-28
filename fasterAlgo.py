@@ -3,6 +3,12 @@
 Took the take/discard concept from LIS and used it for the 3string LCS
 Instead of the suffixes though, this goes over prefixes
 
+prefix sums so counting a letter in any part is just subtracting one
+skip cuts where u <= len(X), stop when len(X) == U
+sorted the cuts by bound so the best ones get tried first
+greedy start, removed letters that show up less than 3 times
+and counted each letter's min across the 3 parts and added them up
+
 '''
 
 

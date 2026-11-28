@@ -1,0 +1,49 @@
+algorithm,alphabet,n,median_seconds,note
+baseline,2,8,0.00005,
+fasterAlgo,2,8,0.00010,
+baseline,2,12,0.00018,
+fasterAlgo,2,12,0.00019,
+baseline,2,16,0.00043,
+fasterAlgo,2,16,0.00081,
+baseline,2,20,0.00158,
+fasterAlgo,2,20,0.00128,
+baseline,2,24,0.00456,
+fasterAlgo,2,24,0.00438,
+baseline,2,40,,too big for baseline
+fasterAlgo,2,40,0.08753,
+baseline,2,60,,too big for baseline
+fasterAlgo,2,60,0.49369,
+baseline,2,80,,too big for baseline
+fasterAlgo,2,80,1.95169,
+baseline,4,8,0.00008,
+fasterAlgo,4,8,0.00001,
+baseline,4,12,0.00060,
+fasterAlgo,4,12,0.00005,
+baseline,4,16,0.00265,
+fasterAlgo,4,16,0.00091,
+baseline,4,20,0.01453,
+fasterAlgo,4,20,0.00453,
+baseline,4,24,0.13724,
+fasterAlgo,4,24,0.00363,
+baseline,4,40,,too big for baseline
+fasterAlgo,4,40,0.21850,
+baseline,4,60,,too big for baseline
+fasterAlgo,4,60,1.69506,
+baseline,4,80,,too big for baseline
+fasterAlgo,4,80,8.51528,
+baseline,26,8,0.00019,
+fasterAlgo,26,8,0.00001,
+baseline,26,12,0.00343,
+fasterAlgo,26,12,0.00002,
+baseline,26,16,0.03371,
+fasterAlgo,26,16,0.00003,
+baseline,26,20,0.30324,
+fasterAlgo,26,20,0.00004,
+baseline,26,24,4.64302,
+fasterAlgo,26,24,0.00003,
+baseline,26,40,,too big for baseline
+fasterAlgo,26,40,0.00349,
+baseline,26,60,,too big for baseline
+fasterAlgo,26,60,0.19183,
+baseline,26,80,,too big for baseline
+fasterAlgo,26,80,3.96293,
